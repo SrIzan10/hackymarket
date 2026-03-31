@@ -11,3 +11,35 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+	id        Int      @id @default(autoincrement())
+	hcaId			String   @unique
+	publicKey	String   @unique
+	slackId		String   @unique
+	username	String   @unique
+	email			String   @unique
+	
+	sessions	Session[]
+	
+	createdAt DateTime @default(now())
+	updatedAt DateTime @updatedAt
+}
+
+// if userid is null, the session is anonymous and will be authenticated.
+model Session {
+	id        Int      @id @default(autoincrement())
+	userId		Int?     @unique
+	user			User?    @relation(fields: [userId], references: [id])
+	
+	createdAt DateTime @default(now())
+	updatedAt DateTime @updatedAt
+}
+
+model CreateAccount {
+	id        Int      @id @default(autoincrement())
+	code			String   @unique
+	publicKey	String   @unique
+	createdAt DateTime @default(now())
+	updatedAt DateTime @updatedAt
+}
